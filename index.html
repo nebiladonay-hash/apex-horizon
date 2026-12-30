@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0908" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="APEX HORIZON — an offline 3D highway racing game: rival duels, endless drift runs, deep visual customs and six living biomes." />
+  <title>APEX HORIZON — Highway Racing</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/fonts.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-label="Game viewport"></canvas>
+
+  <!-- ============================== TITLE ============================== -->
+  <section id="titleScreen" class="screen title-screen">
+    <header class="title-top">
+      <div class="brand-chip">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24"><path d="M3 20L12 3l9 17h-4.4L12 11.6 7.4 20z"/></svg>
+        </span>
+        <div class="brand-copy"><b>APEX HORIZON</b><small>HIGHWAY RACING · DRIFT · CUSTOMS</small></div>
+      </div>
+      <div class="title-top-right">
+        <div class="wallet">
+          <div class="wallet-pill cash"><span class="w-ico">$</span><span id="titleCash">0</span></div>
+          <div class="wallet-pill coins"><i class="coin-ico"></i><span id="titleCoins">0</span></div>
+        </div>
+        <button id="btnMuteTitle" class="icon-btn" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" class="ico-on"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5c1.4 1.4 1.4 5.6 0 7M18.6 6c2.6 2.6 2.6 9.4 0 12"/></svg>
+          <svg viewBox="0 0 24 24" class="ico-off"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="title-main">
+      <div class="title-kicker"><span class="k-line"></span> ENDLESS HIGHWAY RACING</div>
+      <h1 class="title-logo"><span class="l1">APEX</span><span class="l2">HORIZON</span></h1>
+      <p class="title-sub">Chase rivals through six living biomes. Build the perfect machine.<br/>Own every apex.</p>
+      <div class="title-actions">
+        <button id="btnPlay" class="cta cta-primary cta-big">
+          <span>START DRIVING</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button id="btnGarage" class="cta cta-ghost">
+          <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11h-5v-6h-6v6z"/></svg>
+          <span>ENTER GARAGE</span>
+        </button>
+      </div>
+      <div class="title-stats" id="titleStats"></div>
+    </div>
+
+    <footer class="title-foot">
+      <span>v1.0.0 · OFFLINE READY</span>
+      <span class="foot-mid">SIX BIOMES · TWO MODES · 30 PARTS</span>
+      <span>TOUCH + KEYBOARD</span>
+    </footer>
+  </section>
+
+  <!-- ============================== SETUP ============================== -->
+  <section id="setupScreen" class="screen setup-screen hidden">
+    <header class="setup-top">
+      <div class="setup-top-left">
+        <button id="setupBack" class="icon-btn" aria-label="Back">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div><span class="eyebrow">RACE SETUP</span><h2>CHOOSE YOUR RUN</h2></div>
+      </div>
+      <div class="wallet">
+        <div class="wallet-pill cash"><span class="w-ico">$</span><span id="setupCash">0</span></div>
+        <div class="wallet-pill coins"><i class="coin-ico"></i><span id="setupCoins">0</span></div>
+      </div>
+    </header>
+    <div class="setup-body">
+      <div class="setup-col setup-biomes">
+        <h3 class="sec-title"><span>01</span> BIOME</h3>
+        <div id="biomeList" class="biome-list"></div>
+      </div>
+      <div class="setup-col setup-options">
+        <h3 class="sec-title"><span>02</span> MODE</h3>
+        <div id="modeList" class="mode-list"></div>
+        <div class="setup-car">
+          <div class="setup-car-copy"><span class="eyebrow">YOUR CAR</span><b id="setupCarName">Suyna</b><small id="setupCarDesc"></small></div>
+          <button id="setupToGarage" class="mini-btn">CUSTOMIZE</button>
+        </div>
+        <div id="setupBrief" class="setup-brief"></div>
+        <button id="btnStartRace" class="cta cta-primary cta-big">
+          <span>START RACE</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GARAGE ============================== -->
+  <section id="garageScreen" class="screen garage-screen hidden"></section>
+
+  <!-- ============================== LOADING ============================== -->
+  <div id="loadingScreen" class="loading hidden">
+    <div class="loading-inner">
+      <div class="loading-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 20L12 3l9 17h-4.4L12 11.6 7.4 20z"/></svg>
+      </div>
+      <div class="loading-title">APEX HORIZON</div>
+      <div class="loading-bar"><i id="loadingBar"></i></div>
+      <div class="loading-meta"><span id="loadingText">BUILDING HIGHWAY</span><span id="loadingPct">0%</span></div>
+      <div class="loading-sub" id="loadingSub">TARMAC · TRAFFIC · LIGHTING</div>
+    </div>
+  </div>
+
+  <!-- ============================== RACE HUD ============================== -->
+  <div id="raceHud" class="race-hud hidden">
+    <div id="driftVignette" class="drift-vignette"></div>
+    <div id="hudImpact" class="impact-flash"></div>
+    <div id="rivalLabels" class="rival-labels"></div>
+
+    <div class="hud-top-left">
+      <div id="hudRankChip" class="rank-chip">
+        <span class="rank-pos" id="hudRank">1ST</span>
+        <span class="rank-total" id="hudRankTotal">/6</span>
+        <span class="rank-label">POSITION</span>
+      </div>
+      <div class="hud-chip-row">
+        <span class="hud-chip" id="hudMode">RIVAL RACE</span>
+        <span class="hud-chip time" id="hudTime">0:00.0</span>
+      </div>
+      <div id="hudScoreWrap" class="score-box">
+        <span class="eyebrow" id="hudScoreLabel">STYLE SCORE</span>
+        <div class="score-line"><b id="hudScore">0</b><span id="hudCombo" class="combo-chip">×1.0</span></div>
+        <small id="hudBest"></small>
+      </div>
+    </div>
+
+    <div class="hud-top-center">
+      <div id="hudProgressWrap" class="progress-wrap">
+        <div class="progress-head">
+          <span><b id="hudDist">4.2 KM</b> <i id="hudDistLabel">TO FINISH</i></span>
+          <span id="hudProgressEnd" class="progress-end">SUNSET OVERPASS</span>
+        </div>
+        <div class="progress-track">
+          <div id="hudProgressFill" class="progress-fill"></div>
+          <div id="hudProgressRivals" class="progress-rivals"></div>
+          <div id="hudProgressMe" class="progress-me"></div>
+          <div class="progress-flag"></div>
+        </div>
+      </div>
+      <div id="hudRushWrap" class="rush-wrap" style="display:none">
+        <div class="rush-cell"><span class="eyebrow">DISTANCE</span><b id="hudRushKm">0.00 KM</b></div>
+        <div class="rush-cell"><span class="eyebrow">COINS EARNED</span><b id="hudRushCoins" class="gold">+0</b></div>
+      </div>
+    </div>
+
+    <div class="hud-top-right">
+      <button id="btnCamHud" class="hud-btn" aria-label="Camera">
+        <svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.4"/></svg>
+      </button>
+      <button id="btnMuteHud" class="hud-btn" aria-label="Sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5c1.4 1.4 1.4 5.6 0 7"/></svg>
+      </button>
+      <button id="btnPauseHud" class="hud-btn" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></svg>
+      </button>
+    </div>
+
+    <div id="hudDrift" class="drift-widget">
+      <div class="drift-ring">
+        <span class="drift-angle" id="hudDriftDeg">0°</span>
+        <span class="drift-cap">DRIFT</span>
+      </div>
+      <div class="drift-info">
+        <span class="eyebrow">DRIFT CHAIN</span>
+        <b id="hudChain">0</b>
+        <span class="drift-combo" id="hudDriftCombo">×1.0</span>
+        <div class="drift-bar"><i id="hudDriftBar"></i></div>
+      </div>
+    </div>
+
+    <div class="speedo">
+      <div class="speedo-gear"><span class="eyebrow">GEAR</span><b id="hudGear">D1</b></div>
+      <div class="speedo-speed"><b id="hudSpeed">0</b><span>KM/H</span></div>
+      <div class="speedo-side">
+        <div id="hudRpm" class="rpm-bar"></div>
+        <div id="hudBoostWrap" class="boost-wrap"><span>TURBO</span><div class="boost-track"><i id="hudBoostFill"></i></div></div>
+      </div>
+    </div>
+
+    <div id="hudCountdown" class="countdown"></div>
+    <div id="hudPopups" class="popups"></div>
+    <div id="hudToast" class="hud-toast"></div>
+
+    <div id="touchControls" class="touch-controls">
+      <div class="tc-left">
+        <div class="steer-btns">
+          <button class="steer-btn" data-dir="-1" aria-label="Steer left">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="steer-btn" data-dir="1" aria-label="Steer right">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div id="steerZone" class="steer-zone" aria-label="Steering wheel">
+          <div class="steer-ring"></div>
+          <div id="steerWheel" class="steer-wheel">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="27" class="sw-rim"/>
+              <circle cx="32" cy="32" r="7" class="sw-hub"/>
+              <path d="M32 10v15M10.5 41l15.5-5M53.5 41L38 36" class="sw-spoke"/>
+              <rect x="30.5" y="7" width="3" height="7" rx="1.5" class="sw-mark"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button id="driftBtn" class="drift-btn">
+          <span>DRIFT</span>
+          <small>HANDBRAKE</small>
+        </button>
+        <div class="pedals">
+          <button id="brakePedal" class="pedal brake"><span>BRAKE</span></button>
+          <button id="gasPedal" class="pedal gas"><span>GAS</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== PAUSE ============================== -->
+  <section id="pauseScreen" class="screen pause-screen hidden">
+    <div class="panel-card pause-card">
+      <span class="eyebrow">RACE PAUSED</span>
+      <h2>TAKE A BREATHER</h2>
+      <div class="pause-stats" id="pauseStats"></div>
+      <div class="pause-actions">
+        <button id="btnResume" class="cta cta-primary"><span>RESUME</span></button>
+        <button id="btnRestart" class="cta cta-ghost"><span>RESTART RACE</span></button>
+        <button id="btnPauseCam" class="cta cta-ghost"><span>SWAP CAMERA</span></button>
+        <button id="btnEndRun" class="cta cta-ghost hidden"><span>END RUN &amp; BANK SCORE</span></button>
+        <button id="btnSettingsPause" class="cta cta-ghost"><span>SETTINGS</span></button>
+        <button id="btnQuit" class="cta cta-danger"><span>QUIT TO MENU</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section id="resultsScreen" class="screen results-screen hidden">
+    <div class="panel-card results-card" id="resultsCard"></div>
+  </section>
+
+  <!-- ============================== SETTINGS MODAL ============================== -->
+  <div id="settingsModal" class="modal hidden"></div>
+
+  <div id="fatalError" class="fatal hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
