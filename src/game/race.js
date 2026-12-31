@@ -68,7 +68,7 @@ export class Race {
     this.csm = new CSM(this.raw, { sunDir: this.world.sunDir, intensity: this.biome.shadowIntensity ?? 0.86 });
     this.reflection = new PlanarReflection(this.raw, { y: 0.012, scale: 0.5 });
     this.reflection.setSize(Math.max(2, this.renderer.width * this.renderer.baseDpr * this.renderer.dprScale), Math.max(2, this.renderer.height * this.renderer.baseDpr * this.renderer.dprScale));
-    this._reflHide = [this.cockpit.group, this.particles.speed.mesh, this.lightPoolGroup];
+    this._reflHide = [this.cockpit.group, this.particles.speed.mesh, this.lightPoolGroup, this.world.road];
     for (const h of this.world.hazeSlots) this._reflHide.push(h.mesh);
     this.cockpit.group.traverse((o) => { if (o.isMesh) o.userData.noShadow = true; });
     this._camPrev = { init: false, yaw: 0, pitch: 0, dt: 0.016 };
@@ -829,7 +829,7 @@ export class Race {
       exposure: b.exposure,
       bloomStrength: b.bloomStrength,
       bloomThreshold: b.bloomThreshold,
-      bloomRadius: 0.62,
+      bloomRadius: 0.5,
       speedBlur: clamp01(speedF * 0.55 + p.boost * 0.16 + (p.isDrifting ? 0.08 : 0) - (cockpit ? 0.1 : 0)),
       vignette: b.night ? 0.34 : 0.26,
       time: this.totalTime,

@@ -598,7 +598,7 @@ export class Garage {
     if (this.reflection) {
       const pr = this.renderer.baseDpr * this.renderer.dprScale;
       this.reflection.setSize(Math.max(2, this.renderer.width * pr), Math.max(2, this.renderer.height * pr));
-      this.reflection.render(this.scene, this.camera, []);
+      this.reflection.render(this.scene, this.camera, [this.floor]);
       bindReflection(this.floorMat, this.reflection, { strength: 0.62 });
     }
     this.renderer.render(this.scene, this.camera, {

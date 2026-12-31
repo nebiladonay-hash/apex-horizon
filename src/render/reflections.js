@@ -118,10 +118,10 @@ uniform vec3 uReflTint;
     if ( _ruv.x > 0.002 && _ruv.x < 0.998 && _ruv.y > 0.002 && _ruv.y < 0.998 ) {
       vec3 _vd = normalize( cameraPosition - vReflWPos );
       float _ndv = clamp( _vd.y, 0.0, 1.0 );
-      float _fres = 0.05 + 0.95 * pow( 1.0 - _ndv, 3.2 );
+      float _fres = pow( 1.0 - _ndv, 3.6 );
       vec3 _refl = texture2D( uReflMap, _ruv ).rgb;
-      float _k = clamp( _fres * uReflStrength, 0.0, 0.88 );
-      outgoingLight = mix( outgoingLight, _refl * uReflTint + outgoingLight * 0.22, _k );
+      float _k = clamp( _fres * uReflStrength, 0.0, 0.62 );
+      outgoingLight = mix( outgoingLight, _refl * uReflTint, _k );
     }
   }
 }

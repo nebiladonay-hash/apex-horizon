@@ -333,8 +333,8 @@ class Motes {
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
     const col = biome.snow ? 0xf2f7ff : biome.night ? 0xbfd4ff : biome.hazeColor ? new THREE.Color(biome.hazeColor).lerp(new THREE.Color(0xffffff), 0.55) : 0xffe0b0;
     this.mat = new THREE.PointsMaterial({
-      map: glowTexture(), color: col, size: 0.26, sizeAttenuation: true, transparent: true,
-      opacity: 0.5 * Math.min(1, 0.45 + this.amount * 0.55), depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      map: glowTexture(), color: col, size: 0.13, sizeAttenuation: true, transparent: true,
+      opacity: 0.34 * Math.min(1, 0.45 + this.amount * 0.55), depthWrite: false, blending: THREE.AdditiveBlending, fog: false
     });
     this.points = new THREE.Points(geo, this.mat);
     this.points.frustumCulled = false;
@@ -389,7 +389,7 @@ export class Particles {
   emitFromCar(p, carPos, intensity = 1) {
     const speedF = clamp01(p.speedKmh / 160);
     const rearSlide = Math.max(p.skidRear, p.skidFront * 0.6);
-    const launch = p.gear === 0 && p.inputs.throttle > 0.7 && p.speedKmh < 45 && p.revLimiter < 0.5 ? 0.6 : 0;
+    const launch = p.gear === 0 && p.inputs.throttle > 0.7 && p.speedKmh < 28 && p.revLimiter < 0.5 && rearSlide > 0.14 ? 0.28 : 0;
     const amt = (rearSlide * speedF + launch) * intensity;
 
     // smoke at rear wheels
@@ -410,11 +410,11 @@ export class Particles {
         rx * side * this.rng.range(0.5, 1.6) + fx * p.u * 0.12 + this.rng.range(-0.6, 0.6),
         this.rng.range(0.5, 1.4),
         rz * side * this.rng.range(0.5, 1.6) + fz * p.u * 0.12 + this.rng.range(-0.6, 0.6),
-        this.rng.range(0.55, 1.0) * (0.8 + amt * 0.5),
-        this.rng.range(0.8, 1.7),
+        this.rng.range(0.34, 0.62) * (0.8 + amt * 0.35),
+        this.rng.range(0.7, 1.4),
         c[0] * shade, c[1] * shade, c[2] * shade,
-        this.rng.range(0.3, 0.5) * (0.5 + amt * 0.7),
-        this.rng.range(1.9, 3.0), 1.7, 0.35
+        this.rng.range(0.2, 0.34) * (0.5 + amt * 0.5),
+        this.rng.range(1.2, 2.0), 1.25, 0.14
       );
     }
 
@@ -433,11 +433,11 @@ export class Particles {
           fx * p.u * 0.16 + rx * side * this.rng.range(0.3, 1.4) + this.rng.range(-0.4, 0.4),
           this.rng.range(0.35, 1.2),
           fz * p.u * 0.16 + rz * side * this.rng.range(0.3, 1.4) + this.rng.range(-0.4, 0.4),
-          this.rng.range(0.38, 0.72) * (0.7 + speedF * 0.4),
-          this.rng.range(0.35, 0.7),
+          this.rng.range(0.26, 0.5) * (0.7 + speedF * 0.3),
+          this.rng.range(0.3, 0.6),
           c[0] * shade, c[1] * shade, c[2] * shade,
-          this.rng.range(0.1, 0.2) * (0.5 + speedF * 0.6),
-          this.rng.range(2.1, 3.1), 2.2, 0.25
+          this.rng.range(0.07, 0.14) * (0.5 + speedF * 0.5),
+          this.rng.range(1.5, 2.3), 1.8, 0.12
         );
       }
     }

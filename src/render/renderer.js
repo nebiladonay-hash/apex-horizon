@@ -69,7 +69,7 @@ const ApexShader = {
       flow += dir * (uSpeed * 0.12 * smoothstep(0.08, 0.62, length(dirA)));
       // clamp to keep sanity on fast turns
       float fl = length(flow);
-      if (fl > 0.085) flow *= 0.085 / fl;
+      if (fl > 0.07) flow *= 0.07 / fl;
 
       float jitter = fract(sin(dot(uv * vec2(1234.5, 987.6) + uTime, vec2(12.9898, 78.233))) * 43758.5453);
       const int MB = 9;
@@ -82,7 +82,7 @@ const ApexShader = {
       col /= float(MB);
 
       // chromatic aberration from speed + distance to centre
-      vec2 ca = dir * (0.0011 + uSpeed * 0.0042) * dCenter;
+      vec2 ca = dir * (0.00025 + uSpeed * 0.0011) * dCenter;
       vec3 cr = texture2D(tDiffuse, clamp(uv + ca, 0.001, 0.999)).rgb;
       vec3 cb = texture2D(tDiffuse, clamp(uv - ca, 0.001, 0.999)).rgb;
       col.r = mix(col.r, cr.r, 0.62);
@@ -108,9 +108,9 @@ const ApexShader = {
         }
         acc /= max(wsum, 0.001);
         float fall = 1.0 / (1.0 + sdist * 1.35);
-        col += acc * uSunColor * (uRayStrength * (4.2 * fall + 0.6));
-        float glare = exp(-sdist * 4.5) * 0.33 + exp(-sdist * 14.0) * 0.55;
-        col += uSunColor * (glare * uRayStrength * 0.9);
+        col += acc * uSunColor * (uRayStrength * (1.7 * fall + 0.16));
+        float glare = exp(-sdist * 4.5) * 0.22 + exp(-sdist * 14.0) * 0.4;
+        col += uSunColor * (glare * uRayStrength * 0.6);
       }
 
       // ---- in-scatter haze (aerial perspective veil: lifts shadows / darks slightly)
@@ -124,11 +124,11 @@ const ApexShader = {
       col = mix(vec3(luma(col)), col, uSat);
 
       // ---- cinematic vignette
-      float vig = smoothstep(0.95, 0.28, length(dirA));
+      float vig = smoothstep(0.98, 0.3, length(dirA));
       col *= mix(1.0 - uVignette - uSpeed * 0.1, 1.0, vig);
 
       // ---- film grain to break banding
-      col += (jitter - 0.5) * 0.014;
+      col += (jitter - 0.5) * 0.0045;
 
       gl_FragColor = vec4(max(col, 0.0), 1.0);
     }

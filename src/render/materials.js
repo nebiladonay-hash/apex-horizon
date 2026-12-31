@@ -79,11 +79,11 @@ export class GameMaterials {
         hex,
         new THREE.MeshPhysicalMaterial({
           color: new THREE.Color(hex),
-          metalness: 0.85,
-          roughness: 0.22,
+          metalness: 0.62,
+          roughness: 0.24,
           clearcoat: 1.0,
-          clearcoatRoughness: 0.04,
-          envMapIntensity: 1.25
+          clearcoatRoughness: 0.05,
+          envMapIntensity: 1.55
         })
       );
     }

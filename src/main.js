@@ -776,8 +776,8 @@ function showFatal(err, hint) {
             k.add('KeyW');
             const tx = race.world.laneX(race.playerLane);
             const diff = tx - race.physics.x;
-            if (diff > 0.5) k.add('KeyD'); else k.delete('KeyD');
-            if (diff < -0.5) k.add('KeyA'); else k.delete('KeyA');
+            if (diff > 1.25) k.add('KeyD'); else k.delete('KeyD');
+            if (diff < -1.25) k.add('KeyA'); else k.delete('KeyA');
             if (race.mode === 'rush' && race.raceTime > 26) race.finishRush();
           }, 50);
         });

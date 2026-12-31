@@ -18,21 +18,21 @@ export const BIOMES = {
     trafficCount: 12,
     rivalTraffic: 7,
     landmarks: ['overpass', 'jersey_barrier', 'silhouette_trees', 'lamp_poles'],
-    skyTop: '#585b88',
-    skyMid: '#b8788c',
-    skyHorizon: '#ffb066',
+    skyTop: '#3d4478',
+    skyMid: '#a8677f',
+    skyHorizon: '#ff9a52',
     sunColor: '#ffb260',
     sunPos: [-0.42, 0.165, -1],
     sunIntensity: 3.3,
     sunGlow: 1.0,
-    fogColor: '#dc9a70',
-    fogDensity: 0.0034,
+    fogColor: '#c4845f',
+    fogDensity: 0.0021,
     ambientSky: '#ffc49a',
-    ambientGround: '#3f3229',
-    ambientIntensity: 0.85,
-    exposure: 1.05,
-    bloomStrength: 0.62,
-    bloomThreshold: 0.86,
+    ambientGround: '#3a2f2a',
+    ambientIntensity: 0.6,
+    exposure: 0.98,
+    bloomStrength: 0.4,
+    bloomThreshold: 0.92,
     road: { base: '#3a3532', rough: 0.5, line: '#f4efe6', wear: 0.2, tracks: false },
     card: ['#2b2f55', '#c97b6d', '#ffb066'],
     tags: ['DRY', 'μ 1.00', '4 LANES']
@@ -62,7 +62,7 @@ export const BIOMES = {
     sunIntensity: 1.9,
     sunGlow: 0.35,
     fogColor: '#d4dde5',
-    fogDensity: 0.0125,
+    fogDensity: 0.0068,
     ambientSky: '#e9f1f9',
     ambientGround: '#b6c1ca',
     ambientIntensity: 1.06,
@@ -98,12 +98,12 @@ export const BIOMES = {
     sunIntensity: 3.8,
     sunGlow: 0.85,
     fogColor: '#cfe4f6',
-    fogDensity: 0.0019,
+    fogDensity: 0.0012,
     ambientSky: '#bfe0ff',
     ambientGround: '#9a8055',
     ambientIntensity: 0.74,
-    exposure: 0.98,
-    bloomStrength: 0.3,
+    exposure: 0.94,
+    bloomStrength: 0.26,
     bloomThreshold: 1.0,
     road: { base: '#4b463f', rough: 0.55, line: '#fff8ec', wear: 0.22, tracks: false },
     card: ['#1259b8', '#65aef0', '#e7d3ab'],
@@ -133,14 +133,14 @@ export const BIOMES = {
     sunPos: [0.3, 0.6, -0.75],
     sunIntensity: 0.55,
     sunGlow: 0.25,
-    fogColor: '#0a101c',
-    fogDensity: 0.0052,
+    fogColor: '#0b1220',
+    fogDensity: 0.004,
     ambientSky: '#2a3a61',
     ambientGround: '#07080c',
-    ambientIntensity: 0.5,
-    exposure: 1.14,
-    bloomStrength: 0.8,
-    bloomThreshold: 0.72,
+    ambientIntensity: 0.44,
+    exposure: 1.04,
+    bloomStrength: 0.48,
+    bloomThreshold: 0.9,
     road: { base: '#0d1016', rough: 0.22, line: '#d9dfe8', wear: 0.12, tracks: false, wet: true },
     card: ['#05070f', '#16233c', '#f0a13c'],
     tags: ['NIGHT', 'WET μ 0.82', '4 LANES']
@@ -169,14 +169,14 @@ export const BIOMES = {
     sunPos: [0.45, 0.72, -0.55],
     sunIntensity: 3.5,
     sunGlow: 0.75,
-    fogColor: '#c6dce9',
-    fogDensity: 0.0032,
+    fogColor: '#cfe3ef',
+    fogDensity: 0.0014,
     ambientSky: '#d3ebff',
     ambientGround: '#8a7a5e',
-    ambientIntensity: 0.84,
-    exposure: 1.0,
-    bloomStrength: 0.4,
-    bloomThreshold: 0.95,
+    ambientIntensity: 0.62,
+    exposure: 0.95,
+    bloomStrength: 0.3,
+    bloomThreshold: 1.0,
     road: { base: '#3f3d3a', rough: 0.48, line: '#ffffff', wear: 0.18, tracks: false },
     card: ['#2f86dd', '#8cc6ee', '#d8a17a'],
     tags: ['DAY', 'μ 1.00', '4 LANES']
@@ -206,14 +206,14 @@ export const BIOMES = {
     sunPos: [-0.2, 0.5, -0.8],
     sunIntensity: 0.6,
     sunGlow: 0.25,
-    fogColor: '#060c16',
-    fogDensity: 0.0056,
+    fogColor: '#070d18',
+    fogDensity: 0.0042,
     ambientSky: '#1d2c4a',
     ambientGround: '#03050a',
-    ambientIntensity: 0.5,
-    exposure: 1.14,
-    bloomStrength: 0.88,
-    bloomThreshold: 0.7,
+    ambientIntensity: 0.45,
+    exposure: 1.05,
+    bloomStrength: 0.5,
+    bloomThreshold: 0.9,
     road: { base: '#0e1117', rough: 0.24, line: '#e4e9f1', wear: 0.12, tracks: false, wet: true },
     card: ['#03060e', '#0e2038', '#dfe9ff'],
     tags: ['NIGHT', 'WET μ 0.82', '4 LANES']
@@ -232,34 +232,34 @@ export const BIOME_ORDER = [
 // Atmosphere / lighting / reflection tuning per biome (used by renderer, world, particles)
 const ATMOS = {
   sunset_overpass: {
-    rayStrength: 1.2, rayThreshold: 0.56, hazeStrength: 0.17, hazeColor: '#ff9a5e',
-    reflStrength: 0.44, shadowIntensity: 0.92, shadowTint: [0.9, 0.93, 1.09], highTint: [1.11, 1.0, 0.89],
-    sat: 1.12, motes: 1.0, shadow: true, hazeLayers: 1.0
+    rayStrength: 0.3, rayThreshold: 0.86, hazeStrength: 0.026, hazeColor: '#ff9a5e',
+    reflStrength: 0.3, shadowIntensity: 0.92, shadowTint: [0.9, 0.93, 1.09], highTint: [1.1, 1.0, 0.9],
+    sat: 1.08, motes: 0.3, shadow: true, hazeLayers: 0.42
   },
   snow_expressway: {
-    rayStrength: 0.22, rayThreshold: 1.05, hazeStrength: 0.22, hazeColor: '#dfe9f2',
-    reflStrength: 0.3, shadowIntensity: 0.58, shadowTint: [0.95, 0.98, 1.05], highTint: [1.0, 1.0, 1.03],
-    sat: 0.92, motes: 0.0, shadow: true, hazeLayers: 1.0
+    rayStrength: 0.12, rayThreshold: 1.12, hazeStrength: 0.045, hazeColor: '#dfe9f2',
+    reflStrength: 0.2, shadowIntensity: 0.58, shadowTint: [0.95, 0.98, 1.05], highTint: [1.0, 1.0, 1.03],
+    sat: 0.94, motes: 0.0, shadow: true, hazeLayers: 0.45
   },
   canyon_construction: {
-    rayStrength: 0.55, rayThreshold: 0.95, hazeStrength: 0.08, hazeColor: '#cfe2f2',
-    reflStrength: 0.22, shadowIntensity: 1.0, shadowTint: [0.92, 0.97, 1.08], highTint: [1.06, 1.02, 0.94],
-    sat: 1.08, motes: 0.85, shadow: true, hazeLayers: 0.45
+    rayStrength: 0.22, rayThreshold: 1.0, hazeStrength: 0.016, hazeColor: '#cfe2f2',
+    reflStrength: 0.14, shadowIntensity: 1.0, shadowTint: [0.92, 0.97, 1.08], highTint: [1.06, 1.02, 0.94],
+    sat: 1.1, motes: 0.25, shadow: true, hazeLayers: 0.18
   },
   metro_night: {
-    rayStrength: 0.4, rayThreshold: 0.5, hazeStrength: 0.1, hazeColor: '#16233c',
-    reflStrength: 1.0, shadowIntensity: 0.7, shadowTint: [0.88, 0.95, 1.16], highTint: [1.03, 1.02, 1.06],
-    sat: 1.1, motes: 0.22, shadow: true, hazeLayers: 0.55
+    rayStrength: 0.06, rayThreshold: 0.95, hazeStrength: 0.01, hazeColor: '#16233c',
+    reflStrength: 0.55, shadowIntensity: 0.75, shadowTint: [0.9, 0.96, 1.12], highTint: [1.02, 1.01, 1.04],
+    sat: 1.03, motes: 0.05, shadow: true, hazeLayers: 0.2
   },
   coastal_day: {
-    rayStrength: 0.6, rayThreshold: 1.0, hazeStrength: 0.12, hazeColor: '#d3e7f4',
-    reflStrength: 0.34, shadowIntensity: 0.95, shadowTint: [0.93, 0.98, 1.07], highTint: [1.05, 1.02, 0.95],
-    sat: 1.1, motes: 0.65, shadow: true, hazeLayers: 0.8
+    rayStrength: 0.16, rayThreshold: 1.08, hazeStrength: 0.018, hazeColor: '#d3e7f4',
+    reflStrength: 0.2, shadowIntensity: 0.95, shadowTint: [0.93, 0.98, 1.07], highTint: [1.05, 1.02, 0.95],
+    sat: 1.06, motes: 0.18, shadow: true, hazeLayers: 0.32
   },
   bridge_night: {
-    rayStrength: 0.42, rayThreshold: 0.48, hazeStrength: 0.1, hazeColor: '#0c182a',
-    reflStrength: 1.0, shadowIntensity: 0.68, shadowTint: [0.87, 0.94, 1.16], highTint: [1.03, 1.03, 1.07],
-    sat: 1.1, motes: 0.18, shadow: true, hazeLayers: 0.5
+    rayStrength: 0.06, rayThreshold: 0.95, hazeStrength: 0.01, hazeColor: '#0c182a',
+    reflStrength: 0.6, shadowIntensity: 0.74, shadowTint: [0.89, 0.95, 1.12], highTint: [1.02, 1.02, 1.05],
+    sat: 1.03, motes: 0.05, shadow: true, hazeLayers: 0.2
   }
 };
 for (const [id, a] of Object.entries(ATMOS)) {

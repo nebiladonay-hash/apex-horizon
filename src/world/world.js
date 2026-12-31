@@ -729,10 +729,10 @@ export class World {
       map: ft.map,
       emissiveMap: opts.night ? ft.emissive : null,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: opts.night ? 0.85 : 0,
-      roughness: 0.62,
-      metalness: 0.12,
-      envMapIntensity: 0.55
+      emissiveIntensity: opts.night ? 0.72 : 0,
+      roughness: 0.56,
+      metalness: 0.08,
+      envMapIntensity: 0.5
     });
     return this._track(m);
   }
@@ -753,8 +753,8 @@ export class World {
     const halfW = this.halfW;
     const H = STRIP_LEN;
 
-    const facadeA = this._facadeMat({ night: false, base: '#b9a48f', seed: 3, lit: 0.2, warm: 0.8, glass: '#7b8fa3' });
-    const facadeB = this._facadeMat({ night: false, base: '#9b8f88', seed: 9, lit: 0.25, warm: 0.8, glass: '#8895a0' });
+    const facadeA = this._facadeMat({ night: false, base: '#93806f', seed: 3, lit: 0.2, warm: 0.8, glass: '#5f7488' });
+    const facadeB = this._facadeMat({ night: false, base: '#7f766e', seed: 9, lit: 0.25, warm: 0.8, glass: '#6a7b8c' });
     const bA = [], bB = [], roof = [], conc = [], trees = [], trunks = [], accents = [], warmGlow = [];
 
     // low/mid-rise blocks set back from the road
@@ -1077,9 +1077,9 @@ export class World {
 
     const fA = [], fB = [], neonAmber = [], neonCyan = [], neonPink = [], neonPurple = [], redBeacons = [], podium = [], roof = [];
     const neonMap = { amber: neonAmber, cyan: neonCyan, pink: neonPink, purple: neonPurple };
-    const neonColors = ['amber', 'cyan', 'pink', 'purple'];
-    const facadeA = this._facadeMat({ night: true, base: '#1b1f2a', seed: 21, lit: 0.62, warm: 0.66, glass: '#33425e' });
-    const facadeB = this._facadeMat({ night: true, base: '#262a33', seed: 33, lit: 0.5, warm: 0.45, glass: '#4a5f86' });
+    const neonColors = ['amber', 'amber', 'amber', 'cyan', 'amber', 'cyan'];
+    const facadeA = this._facadeMat({ night: true, base: '#171b24', seed: 21, lit: 0.46, warm: 0.78, glass: '#33425e' });
+    const facadeB = this._facadeMat({ night: true, base: '#1d2028', seed: 33, lit: 0.36, warm: 0.72, glass: '#3c4d6b' });
 
     for (let p = 0; p < 7; p++) {
       const z0 = p * PERIOD;
@@ -1098,18 +1098,18 @@ export class World {
           box(roof, w * 0.4, 3.2, d * 0.4, x, h + 2.6, zc);
           // red beacon on tall ones
           if (h > 55) box(redBeacons, 0.4, 0.4, 0.4, x, h + 4.5, zc);
-          // vertical neon fin on the road-facing corner
-          if (rng.chance(0.62)) {
-            const key = rng.pick(neonColors);
+          // slim vertical light fin on a few towers
+          if (rng.chance(0.2)) {
+            const key = rng.chance(0.8) ? 'amber' : 'cyan';
             const edgeX = x - s * (w / 2 + 0.25);
-            const colH = rng.range(14, Math.min(h * 0.7, 46));
-            box(neonMap[key], 0.22, colH, 0.5, edgeX, rng.range(10, 18) + colH / 2, zc + rng.range(-d * 0.35, d * 0.35));
+            const colH = rng.range(10, Math.min(h * 0.45, 28));
+            box(neonMap[key], 0.16, colH, 0.34, edgeX, rng.range(12, 18) + colH / 2, zc + rng.range(-d * 0.35, d * 0.35));
           }
-          // storefront podium + horizontal neon strip
+          // storefront podium + warm fascia strip
           box(podium, 0.5, 4.2, d * 0.92, s * (halfW + 4.0), 2.1, zc);
-          if (rng.chance(0.8)) {
-            const key = rng.pick(neonColors);
-            box(neonMap[key], 0.12, 0.24, d * 0.86, s * (halfW + 3.7), rng.range(3.0, 3.9), zc);
+          if (rng.chance(0.42)) {
+            const key = rng.chance(0.75) ? 'amber' : 'cyan';
+            box(neonMap[key], 0.1, 0.2, d * 0.8, s * (halfW + 3.7), rng.range(3.0, 3.7), zc);
           }
           z += d + rng.range(0.8, 3.0);
         }
@@ -1127,10 +1127,10 @@ export class World {
     this._addDecorList(g, fB, facadeB);
     this._addDecorList(g, roof, this._track(new THREE.MeshStandardMaterial({ color: 0x14161c, roughness: 0.85 })));
     this._addDecorList(g, podium, this._track(mats.concrete('#3c4049', 7, [1, 1])));
-    this._addDecorList(g, neonAmber, this._track(mats.lamp('#ffb020', 2.6)));
-    this._addDecorList(g, neonCyan, this._track(mats.lamp('#38d9f5', 2.4)));
-    this._addDecorList(g, neonPink, this._track(mats.lamp('#ff3d7f', 2.4)));
-    this._addDecorList(g, neonPurple, this._track(mats.lamp('#8b5cf6', 2.6)));
+    this._addDecorList(g, neonAmber, this._track(mats.lamp('#ffb35a', 1.9)));
+    this._addDecorList(g, neonCyan, this._track(mats.lamp('#5fd6f2', 1.6)));
+    this._addDecorList(g, neonPink, this._track(mats.lamp('#ff4d86', 1.4)));
+    this._addDecorList(g, neonPurple, this._track(mats.lamp('#8b5cf6', 1.4)));
     this._addDecorList(g, redBeacons, this._track(mats.lamp('#ff2a2a', 2.8)));
   }
 
@@ -1488,12 +1488,12 @@ export class World {
       const mesh = new THREE.Mesh(geo, mat);
       mesh.frustumCulled = false;
       mesh.renderOrder = 2;
-      mesh.scale.set(380 + (i % 3) * 46, 15 + (i % 2) * 9, 1);
+      mesh.scale.set(430 + (i % 3) * 40, 11 + (i % 2) * 6, 1);
       mesh.visible = false;
       this.group.add(mesh);
       this.hazeSlots.push({
-        mesh, mat, d: 44 + i * 82, y: 3.4 + (i % 3) * 1.7,
-        ph: i * 1.73, base: (0.34 - i * 0.018) * strength
+        mesh, mat, d: 70 + i * 82, y: 2.2 + (i % 3) * 1.2,
+        ph: i * 1.73, base: (0.2 - i * 0.012) * strength
       });
     }
   }

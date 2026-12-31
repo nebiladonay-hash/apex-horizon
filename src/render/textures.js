@@ -383,77 +383,165 @@ export function ribbedTexture(base = '#8e959e') {
   });
 }
 
-// Facade tile (256x256, 4x4 window cells), tileable
+// Facade tile (256x256): 2 bays x 1 floor, tileable. Calm architectural rhythm:
+// stone/metal piers + spandrels, large recessed glass panes, mullions, blinds.
 export function facadeTexture({ night = false, base = '#70747c', seed = 1, lit = 0.45, warm = 0.62, glass = '#7d98b6' } = {}) {
   const key = `facade_${night}_${base}_${seed}_${lit}_${warm}_${glass}`;
   return cached(key, () => {
-    const { canvas, ctx } = makeCanvas(256, 256);
-    const { canvas: emCanvas, ctx: ectx } = makeCanvas(256, 256);
+    const S = 256;
+    const { canvas, ctx } = makeCanvas(S, S);
+    const { canvas: emCanvas, ctx: ectx } = makeCanvas(S, S);
     const rng = new Rng(seed * 131 + 7);
     ctx.fillStyle = base;
-    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillRect(0, 0, S, S);
     ectx.fillStyle = '#000';
-    ectx.fillRect(0, 0, 256, 256);
-    // building grain
-    for (let i = 0; i < 500; i++) {
-      ctx.fillStyle = rng.chance(0.5) ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.06)';
-      ctx.fillRect(rng.range(0, 256), rng.range(0, 256), 3, 2);
+    ectx.fillRect(0, 0, S, S);
+
+    // wall grain: subtle horizontal weathering streaks + speckle
+    for (let i = 0; i < 620; i++) {
+      ctx.fillStyle = rng.chance(0.5) ? 'rgba(255,255,255,0.022)' : 'rgba(0,0,0,0.045)';
+      ctx.fillRect(rng.range(0, S), rng.range(0, S), rng.range(2, 14), rng.range(1, 2));
     }
-    const cols = 4;
-    const rows = 4;
-    const cw = 256 / cols;
-    const ch = 256 / rows;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = c * cw + 8;
-        const y = r * ch + 10;
-        const w = cw - 16;
-        const h = ch - 22;
-        if (night) {
-          const isLit = rng.chance(lit);
-          if (isLit) {
-            const isWarm = rng.chance(warm);
-            const l = rng.range(0.55, 1.0);
-            const col = isWarm
-              ? `rgb(${255 * l | 0},${(200 + 30 * l) * l | 0},${130 * l | 0})`
-              : `rgb(${(155 + 40 * l) * l | 0},${(195 + 30 * l) * l | 0},${255 * l | 0})`;
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, w, h);
-            ectx.fillStyle = col;
-            ectx.fillRect(x, y, w, h);
-            // blinds / interior variation
-            if (rng.chance(0.35)) {
-              ctx.fillStyle = 'rgba(0,0,0,0.25)';
-              ctx.fillRect(x, y, w, h * rng.range(0.2, 0.5));
-              ectx.fillStyle = 'rgba(0,0,0,0.25)';
-              ectx.fillRect(x, y, w, h * rng.range(0.2, 0.5));
-            }
-          } else {
-            ctx.fillStyle = '#070a10';
-            ctx.fillRect(x, y, w, h);
-            ctx.fillStyle = 'rgba(80,110,160,0.15)';
-            ctx.fillRect(x, y, w, h * 0.35);
+    const bays = 2;
+    const bw = S / bays;
+
+    // piers: vertical shading edges at bay borders (also tile seam at x=0)
+    for (let c = 0; c < bays; c++) {
+      const x = c * bw;
+      const g = ctx.createLinearGradient(x, 0, x + 16, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0.26)');
+      g.addColorStop(0.45, 'rgba(255,255,255,0.06)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, 0, 16, S);
+      const xr = x + bw;
+      const g2 = ctx.createLinearGradient(xr - 12, 0, xr, 0);
+      g2.addColorStop(0, 'rgba(0,0,0,0)');
+      g2.addColorStop(0.55, 'rgba(255,255,255,0.05)');
+      g2.addColorStop(1, 'rgba(0,0,0,0.24)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(xr - 12, 0, 12, S);
+    }
+
+    // floor spandrel bands (top + bottom of the tile)
+    {
+      const g = ctx.createLinearGradient(0, 0, 0, S);
+      g.addColorStop(0, 'rgba(0,0,0,0.30)');
+      g.addColorStop(0.10, 'rgba(0,0,0,0.06)');
+      g.addColorStop(0.16, 'rgba(0,0,0,0)');
+      g.addColorStop(0.82, 'rgba(0,0,0,0)');
+      g.addColorStop(0.90, 'rgba(0,0,0,0.14)');
+      g.addColorStop(1, 'rgba(0,0,0,0.34)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, S, S);
+    }
+
+    const glassDark = shade(glass, -0.52);
+    const glassMid = shade(glass, -0.18);
+    const glassLight = shade(glass, 0.2);
+
+    const wx0 = 20;
+    const ww = bw - 40;
+    const wy = 44;
+    const wh = S - 88;
+
+    for (let c = 0; c < bays; c++) {
+      const wx = c * bw + wx0;
+      // deep recess shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.fillRect(wx - 5, wy - 5, ww + 10, wh + 10);
+      // sill highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.10)';
+      ctx.fillRect(wx - 5, wy + wh + 5, ww + 10, 3);
+
+      if (night) {
+        // dark unlit glass with cool sky ambient sheen
+        const dg = ctx.createLinearGradient(wx, wy, wx, wy + wh);
+        dg.addColorStop(0, '#16243a');
+        dg.addColorStop(0.45, '#0a111c');
+        dg.addColorStop(1, '#05080e');
+        ctx.fillStyle = dg;
+        ctx.fillRect(wx, wy, ww, wh);
+
+        const isLit = rng.chance(lit * 0.62);
+        if (isLit) {
+          const isWarm = rng.chance(warm);
+          const l = rng.range(0.5, 1.0);
+          const col = isWarm
+            ? `rgb(${Math.round(255 * l)},${Math.round(206 * l)},${Math.round(146 * l)})`
+            : `rgb(${Math.round(188 * l)},${Math.round(210 * l)},${Math.round(248 * l)})`;
+          // wall map gets a dimmer version (emissive adds the rest)
+          ctx.fillStyle = `rgba(${isWarm ? '255,206,146' : '188,210,248'},${(0.38 * l).toFixed(3)})`;
+          ctx.fillRect(wx, wy, ww, wh);
+          // emissive: brighter at ceiling, falloff lower
+          const eg = ectx.createLinearGradient(wx, wy, wx, wy + wh);
+          eg.addColorStop(0, col);
+          eg.addColorStop(0.55, col);
+          eg.addColorStop(1, `rgba(${isWarm ? '150,108,64' : '96,116,150'},${(0.55 * l).toFixed(3)})`);
+          ectx.fillStyle = eg;
+          ectx.fillRect(wx, wy, ww, wh);
+          // blinds pulled partway on some
+          if (rng.chance(0.42)) {
+            const bh = wh * rng.range(0.25, 0.65);
+            ctx.fillStyle = 'rgba(8,10,14,0.72)';
+            ctx.fillRect(wx, wy, ww, bh);
+            ectx.fillStyle = 'rgba(12,14,20,0.78)';
+            ectx.fillRect(wx, wy, ww, bh);
+            // blind slats
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            for (let yy = wy + 6; yy < wy + bh; yy += 8) ctx.fillRect(wx, yy, ww, 1);
           }
         } else {
-          const g = ctx.createLinearGradient(x, y, x + w, y + h);
-          const v = rng.range(0.85, 1.1);
-          g.addColorStop(0, shade(glass, 0.25 * v));
-          g.addColorStop(0.5, glass);
-          g.addColorStop(1, shade(glass, -0.3));
-          ctx.fillStyle = g;
-          ctx.fillRect(x, y, w, h);
-          // mullion
-          ctx.fillStyle = 'rgba(20,24,30,0.55)';
-          ctx.fillRect(x + w / 2 - 1, y, 2, h);
-          // sill shadow
-          ctx.fillStyle = 'rgba(0,0,0,0.35)';
-          ctx.fillRect(x, y + h, w, 3);
+          // faint interior reflections
+          ctx.fillStyle = 'rgba(80,112,168,0.10)';
+          ctx.fillRect(wx, wy, ww, wh * 0.3);
+        }
+      } else {
+        // daytime glass: sky reflection gradient + slight per-pane variation
+        const v = rng.range(-0.15, 0.16);
+        const g = ctx.createLinearGradient(wx, wy, wx + ww * 0.3, wy + wh);
+        g.addColorStop(0, v > 0 ? glassLight : glassMid);
+        g.addColorStop(0.45, glassMid);
+        g.addColorStop(1, glassDark);
+        ctx.fillStyle = g;
+        ctx.fillRect(wx, wy, ww, wh);
+        // reflected sky sliver along the top
+        const sg = ctx.createLinearGradient(wx, wy, wx, wy + wh * 0.5);
+        sg.addColorStop(0, `rgba(255,255,255,${(0.16 + v * 0.4).toFixed(3)})`);
+        sg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(wx, wy, ww, wh * 0.5);
+        // interior depth / blinds on some
+        if (rng.chance(0.34)) {
+          const bh = wh * rng.range(0.2, 0.6);
+          ctx.fillStyle = `rgba(210,206,196,${rng.range(0.35, 0.6).toFixed(2)})`;
+          ctx.fillRect(wx, wy, ww, bh);
+          ctx.fillStyle = 'rgba(0,0,0,0.14)';
+          for (let yy = wy + 5; yy < wy + bh; yy += 7) ctx.fillRect(wx, yy, ww, 1);
+        } else if (rng.chance(0.4)) {
+          // dark room interior
+          ctx.fillStyle = 'rgba(14,18,24,0.34)';
+          ctx.fillRect(wx, wy + wh * 0.35, ww, wh * 0.65);
         }
       }
+
+      // mullions: one vertical centre + a transom bar near the top
+      ctx.fillStyle = 'rgba(10,12,16,0.72)';
+      ctx.fillRect(wx + ww / 2 - 1.5, wy, 3, wh);
+      ctx.fillRect(wx, wy + wh * 0.30, ww, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.10)';
+      ctx.fillRect(wx + ww / 2 - 1.5, wy, 1, wh);
+      if (night) {
+        ectx.fillStyle = 'rgba(6,8,12,0.85)';
+        ectx.fillRect(wx + ww / 2 - 1.5, wy, 3, wh);
+        ectx.fillRect(wx, wy + wh * 0.30, ww, 3);
+      }
     }
-    // frame lines
-    ctx.fillStyle = 'rgba(0,0,0,0.2)';
-    for (let r = 0; r <= rows; r++) ctx.fillRect(0, r * ch - 1, 256, 2);
+
+    // subtle grime along the sill area + top drip line
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.fillRect(0, S - 18, S, 18);
+
     const map = canvasTex(canvas, { anisotropy: 4 });
     const emissive = canvasTex(emCanvas, { anisotropy: 4 });
     return { map, emissive };
