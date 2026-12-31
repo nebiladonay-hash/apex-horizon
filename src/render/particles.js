@@ -390,7 +390,8 @@ export class Particles {
     const speedF = clamp01(p.speedKmh / 160);
     const rearSlide = Math.max(p.skidRear, p.skidFront * 0.6);
     const launch = p.gear === 0 && p.inputs.throttle > 0.7 && p.speedKmh < 28 && p.revLimiter < 0.5 && rearSlide > 0.14 ? 0.28 : 0;
-    const amt = (rearSlide * speedF + launch) * intensity;
+    const slide = Math.max(0, rearSlide - 0.24);
+    const amt = (slide * speedF + launch) * intensity;
 
     // smoke at rear wheels
     this.smokeAccum += amt * 52 * 0.016;

@@ -820,21 +820,21 @@ export class World {
       const z = rng.range(0, H);
       const s = rng.sign();
       const x = s * (halfW + rng.range(4.2, 12.5));
-      const h = rng.range(4.5, 9);
+      const h = rng.range(3.4, 6.6);
       const tall = rng.chance(0.45);
-      cyl(trunks, 0.14, 0.2, h * 0.42, x, h * 0.21, z, 6);
+      cyl(trunks, 0.13, 0.18, h * 0.42, x, h * 0.21, z, 6);
       if (tall) {
-        cone(trees, rng.range(1.0, 1.5), h * 0.9, x, h * 0.42 + h * 0.45, z, 7, rng.range(0, 3));
+        cone(trees, rng.range(0.8, 1.15), h * 0.95, x, h * 0.42 + h * 0.46, z, 9, rng.range(0, 3));
       } else {
-        sphere(trees, rng.range(1.6, 2.6), x, h * 0.72, z, 8, 6, 0.82);
-        sphere(trees, rng.range(1.1, 1.7), x + rng.range(-1, 1), h * 0.92, z + rng.range(-1, 1), 7, 5, 0.8);
+        sphere(trees, rng.range(1.3, 2.0), x, h * 0.72, z, 9, 6, 0.82);
+        sphere(trees, rng.range(0.9, 1.35), x + rng.range(-0.9, 0.9), h * 0.9, z + rng.range(-0.9, 0.9), 8, 5, 0.8);
       }
     }
 
     const mFacadeA = facadeA, mFacadeB = facadeB;
     const roofMat = this._track(new THREE.MeshStandardMaterial({ color: 0x51443d, roughness: 0.9 }));
-    const treeMat = this._track(new THREE.MeshStandardMaterial({ color: 0x2c2a2e, roughness: 0.95, flatShading: true }));
-    const trunkMat = this._track(new THREE.MeshStandardMaterial({ color: 0x2f2622, roughness: 0.95 }));
+    const treeMat = this._track(new THREE.MeshStandardMaterial({ color: 0x3c372f, roughness: 0.95, flatShading: true }));
+    const trunkMat = this._track(new THREE.MeshStandardMaterial({ color: 0x352a23, roughness: 0.95 }));
     const accentMat = this._track(mats.lamp('#ffb468', 2.2));
     const glowMat = this._track(mats.lightPool('#ff9e55'));
     glowMat.opacity = 0.34;
@@ -1161,7 +1161,7 @@ export class World {
         while (z < z0 + PERIOD - 10) {
           const w = rng.range(9, 16);
           const d = rng.range(9, 14);
-          const floors = rng.int(2, 5);
+          const floors = rng.chance(0.22) ? rng.int(6, 9) : rng.int(2, 5);
           const h = floors * 3.1 + 0.6;
           const baseX = s < 0 ? halfW + 12 + rng.range(0, 8) : halfW + 34 + rng.range(0, 12);
           const x = s * (baseX + d / 2);

@@ -141,7 +141,7 @@ export const BIOMES = {
     exposure: 1.12,
     bloomStrength: 0.48,
     bloomThreshold: 0.9,
-    road: { base: '#0d1016', rough: 0.22, line: '#d9dfe8', wear: 0.12, tracks: false, wet: true },
+    road: { base: '#0d1016', rough: 0.22, line: '#9aa3b2', wear: 0.12, tracks: false, wet: true },
     card: ['#05070f', '#16233c', '#f0a13c'],
     tags: ['NIGHT', 'WET μ 0.82', '4 LANES']
   },
@@ -214,7 +214,7 @@ export const BIOMES = {
     exposure: 1.12,
     bloomStrength: 0.5,
     bloomThreshold: 0.9,
-    road: { base: '#0e1117', rough: 0.24, line: '#e4e9f1', wear: 0.12, tracks: false, wet: true },
+    road: { base: '#0e1117', rough: 0.24, line: '#a3acb9', wear: 0.12, tracks: false, wet: true },
     card: ['#03060e', '#0e2038', '#dfe9ff'],
     tags: ['NIGHT', 'WET μ 0.82', '4 LANES']
   }

@@ -154,6 +154,9 @@ export class Race {
     this.scene.add(g);
     this.lightPoolGroup = g;
     this._lightHeadGeo = headGeo;
+    // soft cool key light so the hero car reads against the dark road at night
+    this.heroLight = new THREE.PointLight(0xa9c2f0, 34, 26, 2);
+    this.scene.add(this.heroLight);
   }
 
   _makeQuadPool(geo, mat, w, l, x, y, z, opacity) {
@@ -256,6 +259,9 @@ export class Race {
     if (this.lightPoolGroup) {
       this.lightPoolGroup.position.set(p.x, 0, p.z);
       this.lightPoolGroup.rotation.y = p.yaw;
+    }
+    if (this.heroLight) {
+      this.heroLight.position.set(p.x, 6.2, p.z + 4.5);
     }
 
     // ---- world & fx ----
@@ -865,6 +871,7 @@ export class Race {
     if (this.reflection) this.reflection.dispose();
     if (this.csm) this.csm.dispose();
     if (this._lightHeadGeo) this._lightHeadGeo.dispose();
+    if (this.heroLight) this.scene.remove(this.heroLight);
     this.rig.camera = null;
     this.scene.clear();
   }
