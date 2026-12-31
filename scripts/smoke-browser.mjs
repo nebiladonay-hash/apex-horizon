@@ -98,6 +98,60 @@ try {
     } else logLine('no console errors');
     await page.close();
   }
+
+  // ---- title + garage UI pass ----
+  {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+    const errors = [];
+    page.on('console', (msg) => {
+      const t = msg.text();
+      if (msg.type() === 'error' || /Shader Error|WebGL|GLSL|ERROR:/i.test(t)) { errors.push(t); errorCount++; }
+    });
+    page.on('pageerror', (err) => { errors.push('PAGEERROR ' + (err && err.stack || err)); errorCount++; });
+    logLine('\n=== ui pass (title, garage)');
+    await page.goto(`${BASE}?debug=1`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    const t0 = Date.now();
+    while (Date.now() - t0 < 15000) {
+      await new Promise((r) => setTimeout(r, 300));
+      const ok = await page.evaluate(() => !!(window.__APEX__ && window.__APEX__.state === 'title' && window.__APEX__.garage)).catch(() => false);
+      if (ok) break;
+    }
+    const uiRender = async (frames) => page.evaluate((n) => {
+      const A = window.__APEX__;
+      if (!A.garage) return { err: 'no garage' };
+      try {
+        for (let i = 0; i < n; i++) A.garage.update(1 / 60);
+        A.renderer.render(A.garage.scene, A.garage.camera, { exposure: 1.06, bloomStrength: 0.52, bloomThreshold: 0.82, bloomRadius: 0.7, speedBlur: 0, vignette: 0.34, time: A.garage.time, delta: 0.016 });
+        return { state: A.state, active: A.garage.active, uiOpen: A.garage.uiOpen, cam: A.garage.camera.position.toArray().map((v) => +v.toFixed(2)) };
+      } catch (err) { return { err: String(err && err.stack || err) }; }
+    }, frames);
+    const tState = await uiRender(40);
+    await new Promise((r) => setTimeout(r, 250));
+    const shotT = path.join(outDir, 'smoke-title.png');
+    await page.screenshot({ path: shotT });
+    logLine('title: ' + JSON.stringify(tState));
+    logLine('screenshot: ' + shotT);
+    await page.evaluate(() => { document.getElementById('btnGarage')?.click(); });
+    const t1 = Date.now();
+    while (Date.now() - t1 < 8000) {
+      await new Promise((r) => setTimeout(r, 300));
+      const ok = await page.evaluate(() => window.__APEX__.state === 'garage').catch(() => false);
+      if (ok) break;
+    }
+    await new Promise((r) => setTimeout(r, 400));
+    const gState = await uiRender(70);
+    await new Promise((r) => setTimeout(r, 250));
+    const shotG = path.join(outDir, 'smoke-garage.png');
+    await page.screenshot({ path: shotG });
+    logLine('garage: ' + JSON.stringify(gState));
+    logLine('screenshot: ' + shotG);
+    if (errors.length) {
+      logLine(`errors (${errors.length}):`);
+      for (const e of errors.slice(0, 12)) logLine('----- ' + e.slice(0, 5000));
+    } else logLine('no console errors');
+    await page.close();
+  }
 } finally {
   fs.writeFileSync(path.join(outDir, 'smoke-log.txt'), log.join('\n'));
   await browser.close();

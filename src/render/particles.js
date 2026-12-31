@@ -314,7 +314,7 @@ class SpeedLines {
 class Motes {
   constructor(scene, biome) {
     this.amount = biome.motes || 0;
-    this.count = Math.round(90 * Math.min(1, this.amount));
+    this.count = Math.round(64 * Math.min(1, this.amount));
     this.visible = this.count > 0;
     if (!this.visible) return;
     this.rng = new Rng(909);
@@ -322,7 +322,7 @@ class Motes {
     this.seed = [];
     for (let i = 0; i < this.count; i++) {
       const s = {
-        x: this.rng.range(-15, 15), y: this.rng.range(0.2, 7.5), z: this.rng.range(-28, 3),
+        x: this.rng.range(-15, 15), y: this.rng.range(0.2, 7.5), z: this.rng.range(-58, -8),
         ph: this.rng.range(0, 6.28), f: this.rng.range(0.5, 1.6)
       };
       this.seed.push(s);
@@ -333,8 +333,8 @@ class Motes {
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
     const col = biome.snow ? 0xf2f7ff : biome.night ? 0xbfd4ff : biome.hazeColor ? new THREE.Color(biome.hazeColor).lerp(new THREE.Color(0xffffff), 0.55) : 0xffe0b0;
     this.mat = new THREE.PointsMaterial({
-      map: glowTexture(), color: col, size: 0.13, sizeAttenuation: true, transparent: true,
-      opacity: 0.34 * Math.min(1, 0.45 + this.amount * 0.55), depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      map: glowTexture(), color: col, size: 0.1, sizeAttenuation: true, transparent: true,
+      opacity: 0.3 * Math.min(1, 0.45 + this.amount * 0.55), depthWrite: false, blending: THREE.AdditiveBlending, fog: false
     });
     this.points = new THREE.Points(geo, this.mat);
     this.points.frustumCulled = false;
@@ -353,7 +353,7 @@ class Motes {
       s.z += (1.2 + speed * 0.32 * s.f) * dt;
       s.x += Math.sin(t * 0.7 * s.f + s.ph) * 0.35 * dt;
       s.y += Math.cos(t * 0.9 * s.f + s.ph * 1.7) * 0.22 * dt;
-      if (s.z > 4) { s.z = -28; s.x = this.rng.range(-15, 15); s.y = this.rng.range(0.2, 7.5); }
+      if (s.z > -6) { s.z = -58; s.x = this.rng.range(-15, 15); s.y = this.rng.range(0.2, 7.5); }
       if (s.y < 0.1) s.y = 0.1 + Math.abs(Math.sin(t + s.ph)) * 1.5;
       this.pos[i3] = s.x; this.pos[i3 + 1] = s.y; this.pos[i3 + 2] = s.z;
     }
