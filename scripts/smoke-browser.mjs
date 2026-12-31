@@ -58,28 +58,36 @@ try {
     const url = `${BASE}?debug=1&race=${biome}&mode=${mode}&drive=1&clean=1`;
     logLine(`\n=== scenario ${biome}:${mode} -> ${url}`);
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    // wait for race phase to become racing / some seconds pass
+    // wait until the race object exists (boot + loading + constructor)
     const started = Date.now();
-    let state = null;
-    while (Date.now() - started < 26000) {
-      await new Promise((r) => setTimeout(r, 700));
-      try {
-        state = await page.evaluate(() => {
-          const A = window.__APEX__;
-          if (!A || !A.race) return { state: A && A.state, race: null };
-          const r = A.race;
-          const info = A.renderer.renderer.info.render;
-          return {
-            state: A.state, phase: r.phase, paused: r.paused, t: r.raceTime,
-            speed: r.physics.speedKmh, x: r.physics.x, z: r.physics.z,
-            calls: info.calls, tris: info.triangles,
-            dpr: A.renderer.dprScale, fps: r.fpsAvg,
-            diag: (document.querySelector('pre') || {}).textContent || ''
-          };
-        });
-      } catch (err) { state = { err: String(err) }; }
-      if (state && state.phase === 'racing' && state.t > 5.5) break;
+    while (Date.now() - started < 20000) {
+      await new Promise((r) => setTimeout(r, 300));
+      const ready = await page.evaluate(() => !!(window.__APEX__ && window.__APEX__.race && window.__APEX__.state === 'race')).catch(() => false);
+      if (ready) break;
     }
+    // Pump frames deterministically (headless rAF can be throttled): countdown + ~6s of full-throttle driving.
+    const state = await page.evaluate(() => {
+      const A = window.__APEX__;
+      const r = A && A.race;
+      if (!r) return { state: A && A.state, race: null };
+      try {
+        r.input.keys.add('KeyW');
+        for (let i = 0; i < 720; i++) {
+          r.update(1 / 60);
+          if (r.phase === 'racing' && r.raceTime > 6.0) break;
+          if (!Number.isFinite(r.physics.x + r.physics.z + r.physics.u)) return { err: 'NaN physics at frame ' + i };
+        }
+        r.render();
+        const info = A.renderer.renderer.info.render;
+        return {
+          state: A.state, phase: r.phase, paused: r.paused, t: +r.raceTime.toFixed(2),
+          speed: +r.physics.speedKmh.toFixed(1), x: +r.physics.x.toFixed(2), z: +r.physics.z.toFixed(1),
+          calls: info.calls, tris: info.triangles, dpr: A.renderer.dprScale,
+          frame: r.frame, target: A.renderer.renderer.getRenderTarget() ? 'rt' : 'screen'
+        };
+      } catch (err) { return { err: String(err && err.stack || err) }; }
+    });
+    await new Promise((r) => setTimeout(r, 250));
     logLine('state: ' + JSON.stringify(state));
     const shot = path.join(outDir, `smoke-${biome}.png`);
     await page.screenshot({ path: shot });

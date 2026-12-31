@@ -57,7 +57,7 @@ float apexCsmSample( sampler2D sm, mat4 m, vec2 texel, float bias, vec3 wp ) {
   sc.xyz /= sc.w;
   sc.z += bias;
   if ( sc.x < 0.004 || sc.x > 0.996 || sc.y < 0.004 || sc.y > 0.996 || sc.z > 1.0 || sc.z < 0.0 ) return 1.0;
-  return apexCsmPcf( sm, sc, texel );
+  return apexCsmPcf( sm, sc.xyz, texel );
 }
 float apexCsmShadow( sampler2D stdMap, vec2 stdSize, float stdIntensity, float stdBias, float stdRadius, vec4 stdCoord ) {
   if ( uCsmOn < 0.5 ) {
