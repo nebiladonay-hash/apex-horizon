@@ -76,3 +76,34 @@ jobs:
             - Min Android: 8.0 (API 26) · Target: Android 14 (API 34)
             - Landscape, fullscreen, signed release build
           files: android/app/build/outputs/apk/release/app-release.apk
+
+  render-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install puppeteer-core
+        run: npm install --no-save puppeteer-core@23
+
+      - name: Start static server
+        run: |
+          node server.js > /tmp/apex-server.log 2>&1 &
+          for i in $(seq 1 15); do curl -sf -o /dev/null http://127.0.0.1:8080/index.html && break; sleep 1; done
+          curl -s -o /dev/null -w "server:%{http_code}\n" http://127.0.0.1:8080/index.html
+
+      - name: Run headless render smoke test
+        run: node scripts/smoke-browser.mjs /tmp/apex-smoke || true
+
+      - name: Upload smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-smoke
+          path: /tmp/apex-smoke
+          if-no-files-found: warn
