@@ -111,7 +111,7 @@ export class GameMaterials {
   // fresh materials per car so emissive intensity can be driven independently
   makeTail(color = 0xff1c1c, base = 0x2a0303) {
     return new THREE.MeshStandardMaterial({
-      color: base, emissive: new THREE.Color(color), emissiveIntensity: 2.6, roughness: 0.25, metalness: 0.15, toneMapped: true
+      color: base, emissive: new THREE.Color(color), emissiveIntensity: 2.1, roughness: 0.25, metalness: 0.15, toneMapped: true
     });
   }
 

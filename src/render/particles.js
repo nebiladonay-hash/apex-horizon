@@ -419,7 +419,7 @@ export class Particles {
     }
 
     // wet / snowy road spray plume kicked up behind the wheels
-    if ((this.biome.wet || this.biome.snow) && p.speedKmh > 32) {
+    if ((this.biome.snow || (this.biome.wet && this.biome.weather === 'rain')) && p.speedKmh > 32) {
       this.sprayAccum += (speedF * 1.25 + 0.15) * 20 * 0.016 * intensity;
       while (this.sprayAccum >= 1) {
         this.sprayAccum -= 1;
@@ -536,7 +536,7 @@ export class Weather {
     this.group = new THREE.Group();
     scene.add(this.group);
     this.rng = new Rng(4242);
-    this.mode = biome.snow ? 'snow' : biome.wet ? 'rain' : null;
+    this.mode = biome.snow ? 'snow' : biome.weather === 'rain' ? 'rain' : null;
     if (!this.mode) return;
 
     if (this.mode === 'snow') {

@@ -828,7 +828,7 @@ export function createSky(biome) {
     const strength = isSnow ? 0.95 : biome.id === 'sunset_overpass' ? 0.85 : 0.62;
     for (let y = 0; y < ch; y++) {
       const v = y / ch;
-      const band = smoothstep(0.015, 0.14, v) * (1 - smoothstep(0.36, 0.5, v));
+      const band = smoothstep(0.55, 0.72, v) * (1 - smoothstep(0.93, 1.0, v));
       for (let x = 0; x < cl; x++) {
         const u = x / cl;
         const nx = Math.cos(u * TAU) * 2.1 + 5;

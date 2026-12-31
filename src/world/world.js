@@ -729,7 +729,7 @@ export class World {
       map: ft.map,
       emissiveMap: opts.night ? ft.emissive : null,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: opts.night ? 0.5 : 0,
+      emissiveIntensity: opts.night ? 0.6 : 0,
       roughness: 0.56,
       metalness: 0.08,
       envMapIntensity: 0.5
@@ -1078,8 +1078,8 @@ export class World {
     const fA = [], fB = [], neonAmber = [], neonCyan = [], neonPink = [], neonPurple = [], redBeacons = [], podium = [], roof = [];
     const neonMap = { amber: neonAmber, cyan: neonCyan, pink: neonPink, purple: neonPurple };
     const neonColors = ['amber', 'amber', 'amber', 'cyan', 'amber', 'cyan'];
-    const facadeA = this._facadeMat({ night: true, base: '#171b24', seed: 21, lit: 0.46, warm: 0.78, glass: '#33425e' });
-    const facadeB = this._facadeMat({ night: true, base: '#1d2028', seed: 33, lit: 0.36, warm: 0.72, glass: '#3c4d6b' });
+    const facadeA = this._facadeMat({ night: true, base: '#1b202b', seed: 21, lit: 0.64, warm: 0.78, glass: '#3a4c6c' });
+    const facadeB = this._facadeMat({ night: true, base: '#21252f', seed: 33, lit: 0.52, warm: 0.72, glass: '#44577a' });
 
     for (let p = 0; p < 7; p++) {
       const z0 = p * PERIOD;
