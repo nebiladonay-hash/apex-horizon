@@ -463,10 +463,10 @@ export function facadeTexture({ night = false, base = '#70747c', seed = 1, lit =
         ctx.fillStyle = dg;
         ctx.fillRect(wx, wy, ww, wh);
 
-        const isLit = rng.chance(lit * 0.62);
+        const isLit = rng.chance(lit * 0.46);
         if (isLit) {
           const isWarm = rng.chance(warm);
-          const l = rng.range(0.5, 1.0);
+          const l = rng.range(0.32, 0.78);
           const col = isWarm
             ? `rgb(${Math.round(255 * l)},${Math.round(206 * l)},${Math.round(146 * l)})`
             : `rgb(${Math.round(188 * l)},${Math.round(210 * l)},${Math.round(248 * l)})`;
@@ -787,7 +787,8 @@ export function createSky(biome) {
   // base gradient
   const g = ctx.createLinearGradient(0, 0, 0, horizonY);
   g.addColorStop(0, biome.skyTop);
-  g.addColorStop(0.55, biome.skyMid);
+  g.addColorStop(0.42, biome.skyMid);
+  g.addColorStop(0.86, biome.skyMid);
   g.addColorStop(1, biome.skyHorizon);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, horizonY);

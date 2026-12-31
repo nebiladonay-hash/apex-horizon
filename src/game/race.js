@@ -802,7 +802,7 @@ export class Race {
 
     const speedF = clamp01(p.speedKmh / 280);
     const cockpit = this.rig.mode === 'cockpit' && !this.rig.cine;
-    const fwdTgt = (speedF * 0.085 + p.boost * 0.028 + (p.isDrifting ? 0.012 : 0)) * (cockpit ? 1.15 : 0.9);
+    const fwdTgt = (speedF * 0.038 + p.boost * 0.016 + (p.isDrifting ? 0.006 : 0)) * (cockpit ? 1.1 : 0.85);
     this._fwdBlur = lerp(this._fwdBlur, fwdTgt, 1 - Math.exp(-4 * dtR));
 
     // sun on screen (for god rays / glare) — visibility from camera forward dot sun dir
@@ -830,7 +830,7 @@ export class Race {
       bloomStrength: b.bloomStrength,
       bloomThreshold: b.bloomThreshold,
       bloomRadius: 0.5,
-      speedBlur: clamp01(speedF * 0.55 + p.boost * 0.16 + (p.isDrifting ? 0.08 : 0) - (cockpit ? 0.1 : 0)),
+      speedBlur: clamp01(speedF * 0.42 + p.boost * 0.14 + (p.isDrifting ? 0.06 : 0) - (cockpit ? 0.1 : 0)),
       vignette: b.night ? 0.34 : 0.26,
       time: this.totalTime,
       delta: 0.016,

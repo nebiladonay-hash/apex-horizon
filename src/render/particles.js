@@ -252,7 +252,7 @@ class Debris {
 // Speed streaks rushing past the camera (true parallax: relative motion is +z in camera space)
 class SpeedLines {
   constructor(scene, biome) {
-    this.count = 76;
+    this.count = 54;
     this.rng = new Rng(555);
     this.lines = [];
     this.pos = new Float32Array(this.count * 6);
@@ -261,7 +261,7 @@ class SpeedLines {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
-    const col = biome.snow ? 0xe8f1ff : biome.night ? 0x9fc4ff : 0xffe4c2;
+    const col = biome.snow ? 0xe8f1ff : biome.night ? 0xd8e2f2 : 0xfff0dd;
     this.mat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
     this.mesh = new THREE.LineSegments(geo, this.mat);
     this.mesh.frustumCulled = false;
@@ -277,25 +277,25 @@ class SpeedLines {
     const a = this.rng.range(0, Math.PI * 2);
     const r = this.rng.range(2.4, 14.5);
     l.x = Math.cos(a) * r;
-    l.y = Math.max(0.15, 4.2 + Math.sin(a) * r * 0.72);
+    l.y = Math.max(0.15, 3.0 + Math.sin(a) * r * 0.5);
     l.z = anywhere ? this.rng.range(-85, 6) : -85 - this.rng.range(0, 12);
     l.len = this.rng.range(2.2, 7.0);
     l.f = this.rng.range(0.7, 1.35);
   }
 
   update(dt, camPos, speed, boost = 0) {
-    const targetVis = clamp01((speed - 24) / 46);
-    this.vis = lerp(this.vis, targetVis * (0.55 + boost * 0.45), 1 - Math.exp(-dt * 4));
+    const targetVis = clamp01((speed - 52) / 46) * 0.75 + clamp01(boost) * 0.35;
+    this.vis = lerp(this.vis, Math.min(1, targetVis), 1 - Math.exp(-dt * 4));
     this.mesh.visible = this.vis > 0.025;
     if (!this.mesh.visible) return;
     this.mesh.position.set(camPos.x, 0, camPos.z);
-    this.mat.opacity = this.vis * (0.26 + boost * 0.14);
+    this.mat.opacity = this.vis * (0.16 + boost * 0.1);
     const rel = speed * 1.22 + 10 + boost * 24;
     for (let i = 0; i < this.count; i++) {
       const l = this.lines[i];
       l.z += rel * l.f * dt;
       if (l.z > 7) this._reset(i, false);
-      const len = (1.2 + speed * 0.2) * l.f * (1 + boost * 0.7);
+      const len = (0.7 + speed * 0.12) * l.f * (1 + boost * 0.6);
       const i6 = i * 6;
       this.pos[i6] = l.x; this.pos[i6 + 1] = l.y; this.pos[i6 + 2] = l.z - len;
       this.pos[i6 + 3] = l.x; this.pos[i6 + 4] = l.y; this.pos[i6 + 5] = l.z;

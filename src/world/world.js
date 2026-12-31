@@ -167,7 +167,7 @@ export class World {
     this.group.add(sun.target);
     this.sun = sun;
     // soft fill from behind so car rears and barriers stay readable
-    const fillInt = this.isNight ? 0.35 : b.id === 'sunset_overpass' ? 1.05 : 0.8;
+    const fillInt = this.isNight ? 0.85 : b.id === 'sunset_overpass' ? 0.9 : 0.7;
     const fill = new THREE.DirectionalLight(b.ambientSky, fillInt);
     fill.position.set(-30, 70, 140);
     this.group.add(fill);
@@ -249,8 +249,8 @@ export class World {
       map: rt.map,
       roughnessMap: rt.roughnessMap,
       roughness: 1.0,
-      metalness: wet ? 0.42 : 0.04,
-      envMapIntensity: wet ? 1.7 : 0.6,
+      metalness: wet ? 0.34 : 0.04,
+      envMapIntensity: wet ? 1.1 : 0.22,
       color: 0xffffff
     });
     this._track(roadMat);
@@ -729,7 +729,7 @@ export class World {
       map: ft.map,
       emissiveMap: opts.night ? ft.emissive : null,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: opts.night ? 0.72 : 0,
+      emissiveIntensity: opts.night ? 0.5 : 0,
       roughness: 0.56,
       metalness: 0.08,
       envMapIntensity: 0.5
@@ -1145,8 +1145,8 @@ export class World {
     const H = STRIP_LEN;
 
     const stuccoA = [], stuccoB = [], roofs = [], trunks = [], fronds = [], fronds2 = [], accents = [], huts = [];
-    const facadeA = this._facadeMat({ night: false, base: '#ecd2b0', seed: 41, lit: 0.1, warm: 0.8, glass: '#7ea5be' });
-    const facadeB = this._facadeMat({ night: false, base: '#e9e2d4', seed: 47, lit: 0.1, warm: 0.8, glass: '#8bb0c6' });
+    const facadeA = this._facadeMat({ night: false, base: '#dcb488', seed: 41, lit: 0.1, warm: 0.8, glass: '#6e98b2' });
+    const facadeB = this._facadeMat({ night: false, base: '#d6c9b2', seed: 47, lit: 0.1, warm: 0.8, glass: '#7aa4bc' });
     const roofMat = this._track(new THREE.MeshStandardMaterial({ color: 0xc26a44, roughness: 0.85 }));
     const trunkMat = this._track(new THREE.MeshStandardMaterial({ color: 0x8b7355, roughness: 0.92 }));
     const frondMat = this._track(new THREE.MeshStandardMaterial({ color: 0x3f8f4f, roughness: 0.85, flatShading: true }));

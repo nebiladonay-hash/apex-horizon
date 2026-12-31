@@ -69,10 +69,11 @@ const ApexShader = {
       flow += dir * (uSpeed * 0.12 * smoothstep(0.08, 0.62, length(dirA)));
       // clamp to keep sanity on fast turns
       float fl = length(flow);
-      if (fl > 0.07) flow *= 0.07 / fl;
+      if (fl > 0.06) flow *= 0.06 / fl;
+      flow *= mix(0.2, 1.0, smoothstep(0.14, 0.72, dCenter));
 
       float jitter = fract(sin(dot(uv * vec2(1234.5, 987.6) + uTime, vec2(12.9898, 78.233))) * 43758.5453);
-      const int MB = 9;
+      const int MB = 8;
       vec3 col = vec3(0.0);
       for (int i = 0; i < MB; i++) {
         float t = (float(i) + jitter) / float(MB) - 0.5;
@@ -85,8 +86,8 @@ const ApexShader = {
       vec2 ca = dir * (0.00025 + uSpeed * 0.0011) * dCenter;
       vec3 cr = texture2D(tDiffuse, clamp(uv + ca, 0.001, 0.999)).rgb;
       vec3 cb = texture2D(tDiffuse, clamp(uv - ca, 0.001, 0.999)).rgb;
-      col.r = mix(col.r, cr.r, 0.62);
-      col.b = mix(col.b, cb.b, 0.62);
+      col.r = mix(col.r, cr.r, 0.5);
+      col.b = mix(col.b, cb.b, 0.5);
 
       // ---- volumetric sun scattering (god rays) + glare
       if (uRayStrength > 0.001) {
