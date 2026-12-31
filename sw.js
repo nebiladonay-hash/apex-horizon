@@ -1,5 +1,5 @@
 /* APEX HORIZON — offline service worker (cache-first app shell, network fallback) */
-const VERSION = 'apex-horizon-v1.0.9';
+const VERSION = 'apex-horizon-v1.1.0';
 const CORE = [
   './',
   './index.html',
@@ -16,6 +16,8 @@ const CORE = [
   './src/data/biomes.js',
   './src/data/rivals.js',
   './src/data/strings.js',
+  './src/render/csm.js',
+  './src/render/reflections.js',
   './src/render/textures.js',
   './src/render/materials.js',
   './src/render/renderer.js',

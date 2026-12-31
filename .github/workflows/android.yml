@@ -66,8 +66,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: APEX HORIZON v1.0.0 — Android
+          tag_name: v1.1.0
+          name: APEX HORIZON v1.1.0 — Android
           overwrite_files: true
           body: |
             Native Android build of APEX HORIZON (WebView wrapper, offline, no permissions).
@@ -75,6 +75,7 @@ jobs:
             - Package: `com.apexhorizon.game`
             - Min Android: 8.0 (API 26) · Target: Android 14 (API 34)
             - Landscape, fullscreen, signed release build
+            - v1.1.0 visual overhaul: fixed shading/reflection pipeline, retuned lighting and reflections across all six biomes, new building facades, cleaner post-processing and particle effects, improved title/garage presentation
           files: android/app/build/outputs/apk/release/app-release.apk
 
   render-test:

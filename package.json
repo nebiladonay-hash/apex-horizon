@@ -1,6 +1,6 @@
 {
   "name": "apex-horizon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "APEX HORIZON — offline 3D highway racing PWA (Three.js, zero runtime deps).",
   "type": "module",
